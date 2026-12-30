@@ -38,7 +38,7 @@ JanusHDL keeps no libraries on disk. So the interface doesn't compile file by fi
 - **Simulate:** each test runs `jhdl` with the same file list, cache and analysis flags, plus `--top lib.entity`, `-g` generics and `--stop-level`/`--exit-level` set to `vhdl_assert_stop_level`. Test runs only read the cache, so parallel tests can share it.
 - **`--elaborate`:** adds `--elaborate-only`: each test bench is analyzed and elaborated, and not run.
 - **`--keep-compiling`:** when the analysis fails, each test runs with `--keep-going`: a test bench that does not depend on the units in error still runs, and its result comes from VUnit's results file (the exit code reports the failed analysis).
-- **`--gui`:** records `--wave` and opens the result in `jhdlw`.
+- **`--gui`:** runs each test in JanusHDL's window, as `jhdlw --jhdl` with the test's command line (JanusHDL 0.18.0 or later): the waves show as they are recorded, and the transcript is in the window's terminal. The window stays open: **Restart** (or **Run**, once the run has ended) runs the test again, analyzing the files changed since first and keeping the signals shown. VUnit takes the result of the window's last run when the window is closed.
 - **Options:** `janushdl.a_flags` (compile) and `janushdl.sim_flags` (sim).
 
 ### Mixed languages, standards and flags
